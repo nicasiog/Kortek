@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #050505;
+  --color-ethereal-blue: #00d2ff;
+  --color-ethereal-teal: #3aedc4;
+  --color-vapor-pink: #ff00ff;
+  --color-vapor-purple: #9d00ff;
+  --color-vapor-cyan: #00ffff;
+  --color-vapor-blue: #000033;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-obsidian text-white font-sans antialiased;
+  }
+  section {
+    scroll-margin-top: 80px;
+  }
+}
+
+.glow-text {
+  text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.bg-gradient-mesh {
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(191,100%,50%,0.1) 0, transparent 50%), 
+    radial-gradient(at 100% 100%, hsla(166,82%,54%,0.1) 0, transparent 50%);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes grid-flow {
+  0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+  100% { transform: perspective(500px) rotateX(60deg) translateY(40px); }
+}
+
+@keyframes vapor-pulse {
+  0%, 100% { box-shadow: 0 0 5px var(--color-vapor-pink), 0 0 10px var(--color-vapor-pink); }
+  50% { box-shadow: 0 0 20px var(--color-vapor-cyan), 0 0 40px var(--color-vapor-cyan); }
+}
+
+@keyframes shooting-star {
+  0% { transform: translate(0, 0) rotate(-45deg) scale(0); opacity: 0; }
+  10% { transform: translate(10px, 10px) rotate(-45deg) scale(1); opacity: 1; }
+  100% { transform: translate(300px, 300px) rotate(-45deg) scale(0.5); opacity: 0; }
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+.shooting-star {
+  position: absolute;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  box-shadow: 0 0 10px white;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 20;
+}
+
+.animate-shooting-star {
+  animation: shooting-star 1s ease-out forwards;
+}
+
+.vapor-grid-purple {
+  background-image: 
+    linear-gradient(to right, rgba(255, 0, 255, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 0, 255, 0.4) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
